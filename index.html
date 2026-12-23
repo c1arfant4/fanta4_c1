@@ -1,0 +1,93 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoリスト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>ToDoリスト</h1>
+
+        <!-- タスク追加欄 -->
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="todoInput"
+                placeholder="やることを入力"
+            >
+
+            <input type="date" id="dateInput">
+
+            <select id="categoryInput">
+                <option value="勉強">📚 勉強</option>
+                <option value="仕事">💻 仕事</option>
+                <option value="家庭">🏠 家庭</option>
+                <option value="買い物">🛍️ 買い物</option>
+                <option value="旅行">✈️ 旅行</option>
+                <option value="プライベート">🌷 プライベート</option>
+                <option value="その他">✨ その他</option>
+            </select>
+
+            <input
+                type="text"
+                id="customCategoryInput"
+                placeholder="ジャンルを入力"
+                hidden
+            >
+
+            <button id="addButton">追加</button>
+
+        </div>
+
+        <!-- 件数表示 -->
+        <div class="count-area">
+            <span id="countText">残り 0件 / 全 0件</span>
+        </div>
+
+        <!-- タスクリスト -->
+        <ul id="todoList"></ul>
+
+        <!-- 今日の運勢 -->
+        <section class="fortune-section">
+
+            <h2>🔮 今日の運勢</h2>
+
+            <p id="fortuneDate" class="fortune-date" hidden></p>
+
+            <!-- 占いボタン -->
+            <button id="fortuneButton" class="fortune-button">
+                🎡 今日の運勢を占う
+            </button>
+
+            <!-- ルーレット -->
+            <div id="roulette" class="roulette" hidden>
+                <div id="rouletteRank" class="roulette-rank">
+                    大吉
+                </div>
+            </div>
+
+            <!-- 占い結果 -->
+            <div id="fortuneList" class="fortune-list" hidden></div>
+
+            <p class="fortune-note">
+                ※占いはお楽しみとして利用してね。
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+
+
+
+
+
+/* 全体の設定 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 15px;
+    background-color: #faf7f3;
+    color: #594b45;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(100, 70, 60, 0.08);
+}
+
+/* タイトル */
+h1 {
+    margin: 0 0 30px;
+    text-align: center;
+    font-size: 28px;
+    color: #a87575;
+}
+
+/* 入力部分 */
+.input-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input,
+select,
+button {
+    font-size: 14px;
+    font-family: inherit;
+    border-radius: 7px;
+}
+
+input,
+select {
+    padding: 11px;
+    border: 1px solid #e5d9d3;
+    background-color: #fffdfb;
+    color: #594b45;
+}
+
+#todoInput {
+    flex: 1;
+    min-width: 150px;
+}
+
+#dateInput {
+    width: 145px;
+}
+
+#categoryInput {
+    width: 160px;
+}
+
+#customCategoryInput {
+    width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ボタン */
+button {
+    padding: 10px 17px;
+    border: none;
+    background-color: #c99191;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+#addButton {
+    min-width: 65px;
+}
+
+/* 件数表示 */
+.count-area {
+    margin-bottom: 12px;
+    text-align: right;
+    font-size: 13px;
+    color: #9b8980;
+}
+
+/* タスクリスト */
+#todoList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 15px;
+    border: 1px solid #eee5df;
+    border-radius: 9px;
+    background-color: #fffdfb;
+}
+
+/* タスク内容 */
+.todo-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.todo-title {
+    margin-bottom: 6px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.todo-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: #9b8980;
+}
+
+/* 完了したタスク */
+.todo-item.completed .todo-title {
+    text-decoration: line-through;
+    color: #b8aaa3;
+}
+
+.todo-item.completed {
+    opacity: 0.65;
+}
+
+/* 期限が近いタスク */
+.todo-item.warning {
+    border-color: #e7b36c;
+    background-color: #fff8ec;
+}
+
+.todo-item.overdue {
+    border-color: #df8e8e;
+    background-color: #fff1f1;
+}
+
+.deadline-message {
+    font-weight: bold;
+    color: #d28b35;
+}
+
+.overdue .deadline-message {
+    color: #d16b6b;
+}
+
+/* 編集・削除ボタン */
+.todo-buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.edit-button,
+.delete-button {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.edit-button {
+    background-color: #b9a49a;
+}
+
+.delete-button {
+    background-color: #d69b9b;
+}
+
+/* 編集画面 */
+.edit-area {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.edit-area input,
+.edit-area select {
+    width: 100%;
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.save-button {
+    background-color: #b58b83;
+}
+
+.cancel-button {
+    background-color: #aaa09a;
+}
+
+/* タスクがないとき */
+.empty-message {
+    padding: 30px 10px;
+    text-align: center;
+    color: #b5a59d;
+    font-size: 14px;
+}
+
+/* ==========================
+   今日の運勢
+========================== */
+
+.fortune-section {
+    margin-top: 40px;
+    padding: 25px 20px;
+    border-radius: 12px;
+    background-color: #faf4f1;
+}
+
+.fortune-section h2 {
+    margin: 0 0 8px;
+    text-align: center;
+    color: #a87575;
+    font-size: 21px;
+}
+
+.fortune-date {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #a18e85;
+    font-size: 13px;
+}
+
+/* 占いボタン */
+.fortune-button {
+    display: block;
+    margin: 20px auto;
+    padding: 13px 25px;
+    border-radius: 25px;
+    background-color: #c99191;
+    font-size: 15px;
+}
+
+/* ルーレット */
+.roulette {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 180px;
+    margin: 20px auto;
+    border: 7px solid #e8c6b5;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #fff7e9,
+        #f5ded5,
+        #fff7e9
+    );
+    box-shadow: 0 4px 12px rgba(100, 70, 60, 0.12);
+}
+
+.roulette-rank {
+    color: #bd8668;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* ルーレット回転アニメーション */
+.roulette.spinning {
+    animation: rouletteSpin 0.25s linear infinite;
+}
+
+@keyframes rouletteSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* 全体の運勢 */
+.main-fortune {
+    margin-bottom: 15px;
+    padding: 20px 10px;
+    text-align: center;
+    background-color: #fff4e8;
+    border-radius: 10px;
+}
+
+.main-fortune-rank {
+    margin-bottom: 8px;
+    color: #c18b69;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.main-fortune-message {
+    color: #806b61;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ジャンル別の占い */
+.fortune-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.fortune-card {
+    padding: 15px 10px;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #eee2dc;
+    border-radius: 10px;
+}
+
+.fortune-category {
+    margin-bottom: 8px;
+    color: #806b61;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.fortune-message {
+    color: #76665e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.fortune-note {
+    margin: 18px 0 0;
+    text-align: center;
+    color: #b5a59d;
+    font-size: 11px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 550px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        padding: 22px 15px;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    #todoInput,
+    #dateInput,
+    #categoryInput,
+    #addButton {
+        width: 100%;
+    }
+
+    .todo-item {
+        flex-wrap: wrap;
+    }
+
+    .todo-content {
+        width: 100%;
+    }
+
+    .todo-buttons {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 400px) {
+    .fortune-grid {
+        grid-template-columns: 1fr;
+    }
+}
